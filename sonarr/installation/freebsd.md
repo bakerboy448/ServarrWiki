@@ -109,11 +109,11 @@ Create Sonarr User and Group (If you do not want to use user/group 'sonarr' it c
 pw user add sonarr -c sonarr -u 351 -d /nonexistent -s /usr/bin/nologin
 ```
 
-Download the latest version from <https://services.sonarr.tv/v1/download/develop/latest?version=4&os=freebsd&arch=x64> and set its permissions
+Download the latest version from <https://services.sonarr.tv/v1/download/main/latest?version=4&os=freebsd&arch=x64> and set its permissions
 
 ```shell
-curl -J -L "https://services.sonarr.tv/v1/download/develop/latest?version=4&os=freebsd&arch=x64" -o Sonarr.develop.freebsd-x64.tar.gz
-tar -xvf Sonarr.develop.freebsd-x64.tar.gz -C /usr/local/share
+curl -J -L "https://services.sonarr.tv/v1/download/main/latest?version=4&os=freebsd&arch=x64" -o Sonarr.main.freebsd-x64.tar.gz
+tar -xvf Sonarr.main.freebsd-x64.tar.gz -C /usr/local/share
 chown -R sonarr:sonarr /usr/local/share/Sonarr
 ```
 

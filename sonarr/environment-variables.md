@@ -166,7 +166,7 @@ Branch=main
 
 ### Real-World Example
 
-**Arch Linux AUR Package** (from [prowlarr AUR](https://aur.archlinux.org/packages/prowlarr/)):
+**Arch Linux AUR Package** (from [sonarr AUR](https://aur.archlinux.org/packages/sonarr/)):
 
 ```text
 # PackageVersion is added by PKGBUILD
@@ -179,7 +179,7 @@ Branch=main
 ## Notes
 
 - Environment variables override config.xml entries
-- Variable names are case-sensitive
+- Variable names are not case-sensitive
 - Restart Sonarr after changing environment variables
 - The `package_info` file is read at startup and overrides built-in update mechanisms
 - These variables are particularly useful for Docker deployments and automation

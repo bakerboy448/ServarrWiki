@@ -46,7 +46,7 @@ dateCreated: 2021-05-16T16:59:52.354Z
 # Development
 
 - [<i class="fas fa-laptop-code"></i>&emsp;Contributing](/sonarr/contributing)
-- [<i class="fas fa-book"></i>&emsp; v4 Beta API Docs](https://sonarr.tv/docs/api)
+- [<i class="fas fa-book"></i>&emsp; v4 API Docs](https://sonarr.tv/docs/api)
 {.links-list}
 
 # Support

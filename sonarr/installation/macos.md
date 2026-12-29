@@ -15,7 +15,7 @@ dateCreated: 2023-07-03T20:13:29.890Z
 > Sonarr is no longer compatible with OSX versions < 10.15 (Catalina) due to .NET incompatibilities.
 {.is-warning}
 
-1. Download the [MacOS App](https://services.sonarr.tv/v1/download/main/latest?version=4&os=macos&installer=true)
+1. Download the MacOS App for your Mac: [Intel](https://services.sonarr.tv/v1/download/main/latest?version=4&os=macos&installer=true) or [Apple Silicon](https://services.sonarr.tv/v1/download/main/latest?version=4&os=macos&arch=arm64&installer=true)
 1. Open the archive and drag the Sonarr icon to your Application folder.
 1. Self-sign Sonarr `codesign --force --deep -s - /Applications/Sonarr.app && xattr -rd com.apple.quarantine /Applications/Sonarr.app`
 1. Start Sonarr by double-clicking the icon or running `open /Applications/Sonarr.app`

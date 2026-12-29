@@ -31,6 +31,7 @@ Sonarr is written in C# (backend) and JS (frontend). The backend is built on the
 - [Git](https://git-scm.com/downloads)
 - The [Node.js](https://nodejs.org/) runtime is required. The following versions are supported:
   - **20** (any minor or patch version within this)
+  - Sonarr v5 uses **24** (pre-release)
 {.grid-list}
 
 > The Application will **NOT** run on older versions such as `18.x`, `16.x` or any version below 20.0! Due to a dependency issue, it will also not run on `21.x` and is untested on other versions.

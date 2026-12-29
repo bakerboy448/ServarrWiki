@@ -194,7 +194,7 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 - Now within the download client you can specify where in /data you'd like to place your downloads, now this varies depending on the client but you should be able to tell it "Yeah download client place my files into." /data/torrents (or usenet)/tv and since you used /data in Sonarr when the download client tells Sonarr it's done Sonarr will come along and say "Sweet, I have a /data and I also can see /torrents (or usenet)/tv all is right in the world."
 - There are many great write ups: our wiki [Docker Guide](/docker-guide) and TRaSH's [Hard links and Instant Moves (Atomic-Moves)](https://trash-guides.info/hardlinks/). Now these guides place heavy emphasis on Hard links and Atomic moves, but the general concept of containers and how path mapping works is the core of these discussions.
 
-- See [TRaSH's Remote Path Guide](https://trash-guides.info/Sonarr/sonarr-remote-path-mapping/) for more information.
+- See [TRaSH's Remote Path Guide](https://trash-guides.info/Sonarr/Sonarr-remote-path-mapping/) for more information.
 
 #### Downloading into Root Folder
 
@@ -221,7 +221,7 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 
 {#bad-remote-path-mapping}
 
-- The location your download client is downloading files to is causing problems. Check the logs for further information. This may be permissions or attempting to go from windows to linux or linux to windows without a remote path map. See [TRaSH's Remote Path Guide](https://trash-guides.info/Sonarr/sonarr-remote-path-mapping/) for more information.
+- The location your download client is downloading files to is causing problems. Check the logs for further information. This may be permissions or attempting to go from windows to linux or linux to windows without a remote path map. See [TRaSH's Remote Path Guide](https://trash-guides.info/Sonarr/Sonarr-remote-path-mapping/) for more information.
 
 #### Permissions Error
 
@@ -244,6 +244,8 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 #### Completed Download Handling is disabled
 
 {#completedfailed-download-handling}
+
+{#completed-download-handling-is-disabled}
 
 - It's required to use Completed Download Handling since it provides better compatibility for the unpacking and post-processing logic of various download clients. With it, Sonarr will only import a download once the download client reports it as ready.
 - If completed download handling is disabled:
@@ -369,10 +371,10 @@ Go into Settings > Indexers, select an indexer you'd like to allow Automatic Sea
 
 - Easiest way to find the problem series is to:
 
-  - Go to the Mass Editor Tab
-  - Create a custom filter with the old root folder path
-  - Select mass edit on the top bar and from the Root Paths drop down select the new root path that you want these series to be moved to.
-  - Next you will receive a pop-up that states Would you like to move the Series folders to 'root path' ? This will also state This will also rename the Series folder per the Series folder format in settings. Simply select No if the you do not want Lidarr to move your files
+  - Go to the Series page
+  - Create a custom filter on `Root Folder Path` with the old root folder path
+  - Click `Select Series`, select the series, click `Edit`, choose the new path in the `Root Folder` drop down, and click `Apply Changes`
+  - A pop-up asks whether to move the series folders to the new root folder. Moving the files also renames the series folders per the Series Folder Format in settings. Select `No, I'll Move the Files Myself` if you do not want Sonarr to move your files
   - Run the Check Health Task in System => Tasks
 
 #### Series Path Mount is Read Only
@@ -420,7 +422,7 @@ A mount containing a series path is read only and is not writable by the user So
 
 - This section lists all scheduled tasks that Sonarr runs
 
-- Application Check Update - This will run every on the displayed schedule in the UI, checking to see if Sonarr is on the most current version then triggering the update script to update Sonarr. Settings => Update
+- Application Update Check - This will run every on the displayed schedule in the UI, checking to see if Sonarr is on the most current version. If automatic updates are enabled, or you run the task manually, it then updates Sonarr with the configured update mechanism. Settings => General => Updates
 
 > Note: If on Docker this will not update your container as a new image will need to be downloaded.
 {.is-warning}
@@ -429,11 +431,12 @@ A mount containing a series path is read only and is not writable by the user So
 - Check Health - Check Health will run on the displayed schedule in the UI checking the overall health of your Sonarr. To see a list of possible health related issues see the Wiki Entry on Health Checks.
 - Clean Up Recycle Bin - The recycling bin will be cleared out on the displayed schedule in the UI. This will only be used if the recycling bin is set in File Management
 - Housekeeping - On the displayed schedule in the UI this will dust out all the cobwebs, sweeps and vacuums the floors, mops, shines, and even makes nice neat little folded notes just for you. But does not take out the trash. That it just was not paid enough for.
-- Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new series. More info about lists can be found Settings => Lists.
+- Import List Sync - On the displayed schedule in the UI this will run your Lists and import any possible new series. More info about lists can be found Settings => Import Lists.
 - Messaging Cleanup - On the displayed schedule in the UI this cleans up those messages that appear in the bottom left corner of Sonarr
 - Refresh Monitored Downloads - This goes through and refreshes the downloads queue located under Activity. Essentially pinging your download client to check for finished downloads.
 - Refresh Series - This goes through and refreshes all the metadata for all monitored and unmonitored series
 - RSS Sync - This will run the RSS Sync. This can be changed in Settings => Indexers => Options. More information on the RSS function can be found on our [FAQ](/sonarr/faq)
+- Update Scene Mapping - On the displayed schedule in the UI this downloads the latest scene mappings and series aliases
 
 > All these tasks can be ran manually outside their scheduled times by hitting the icon to the far right of each of the tasks.
 {.is-info}
@@ -497,6 +500,6 @@ The events tab will show you what has been happening within your Sonarr. This ca
 - Delete - This will clear all logs allowing you to start from fresh
 - File Name - This will display the file name associated with the log
 - Last Written - This is the local time that this particular log file was written to.
-  - Sonarr uses rolling log files limited to 1MB each. The current log file is always sonarr.txt, for the the other files sonarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
+  - Sonarr uses rolling log files limited to 1MB each by default (Settings => General => Logging => Log Size Limit). The current log file is always sonarr.txt, for the the other files sonarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
   - When Debug log level is enabled, additional sonarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
   - When Trace log level is enabled, additional sonarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.

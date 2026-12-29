@@ -134,7 +134,7 @@ separate locations. {.is-warning}
 ################################################################################################
 ### Keeps multiple Sonarr Instances up by checking the port                                  ###
 ### Please use Sonarr´s Discord or Reddit for support!                                       ###
-### https://wiki.servarr.com/sonarr/installation#windows-multi                               ###
+### https://wiki.servarr.com/sonarr/installation/multiple-instances#windows-multi                               ###
 ################################################################################################
 ### Version: 1.1                                                                             ###
 ### Updated: 2020-10-22                                                                      ###

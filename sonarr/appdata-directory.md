@@ -20,7 +20,7 @@ dateCreated: 2021-06-09T15:53:57.860Z
 
 Unless otherwise specified Sonarr will store it's application data in the home folder of the user Sonarr is running under `/home/$USER/.config/Sonarr` or `~/.config/Sonarr`
 
-> For apt repo based installs, it defaults to `/var/lib/Sonarr`
+> For installs made with the Debian / Ubuntu install script, it defaults to `/var/lib/sonarr`
 {.is-info}
 
 # MacOS (OSX)

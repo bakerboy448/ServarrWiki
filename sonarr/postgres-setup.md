@@ -54,7 +54,7 @@ You can give the databases any name you want but make sure `config.xml` file has
 
 ### Schema creation
 
- We need to tell Sonarr to use Postgres. The `config.xml` should already be populated with the entries we need:
+ We need to tell Sonarr to use Postgres. Sonarr does not write these entries to `config.xml`, so add them yourself:
 
 ```xml
 <PostgresUser>qstick</PostgresUser>
