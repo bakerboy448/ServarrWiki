@@ -284,6 +284,8 @@ If you no longer use this download client, disable it in Sonarr to prevent the e
 
 #### No indexers available with automatic search enabled, Sonarr will not provide any automatic search results
 
+{#no-indexers-available-with-automatic-search-enabled-sonarr-will-not-provide-any-automatic-search-results}
+
 - Simply put you do not have any of your indexers set to allow automatic searches
 Go into Settings > Indexers, select an indexer you'd like to allow Automatic Searches and then click save.
 
@@ -508,4 +510,3 @@ The events tab will show you what has been happening within your Sonarr. This ca
   - Sonarr uses rolling log files limited to 1MB each. The current log file is always sonarr.txt, for the the other files sonarr.0.txt is the next newest (the higher the number the older it is) up to 51 log files total. This log file contains `fatal`, `error`, `warn`, and `info` entries.
   - When Debug log level is enabled, additional sonarr.debug.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, and `debug` entries. It usually covers a ~40h period.
   - When Trace log level is enabled, additional sonarr.trace.txt rolling log files will be present, up to 51 files. This log files contains `fatal`, `error`, `warn`, `info`, `debug`, and `trace` entries. Due to trace verbosity it only covers a couple of hours at most.
-
